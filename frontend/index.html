@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostHunter · Security Operations Center</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 5v9c0 7-5 12-12 14C9 28 4 23 4 16V7z' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="login" class="hidden">
+  <form id="loginForm" class="glass login-card" autocomplete="on">
+    <div class="logo">GHOST<b>HUNTER</b></div>
+    <p class="muted">Security Operations Center</p>
+    <label>Username<input id="lu" name="username" autocomplete="username" required></label>
+    <label>Password<input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p id="lerr" class="err"></p>
+  </form>
+</div>
+<div id="app" class="hidden">
+  <aside>
+    <div class="logo sm">GHOST<b>HUNTER</b></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div><span id="wsdot" class="dot off"></span><span id="wstxt">connecting…</span></div>
+      <div class="muted" id="whoami"></div>
+      <button class="btn ghost" id="logout">Sign out</button>
+    </div>
+  </aside>
+  <main id="view"></main>
+</div>
+<div id="drawer" class="glass hidden"></div>
+<div id="toast"></div>
+<script src="/static/three.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

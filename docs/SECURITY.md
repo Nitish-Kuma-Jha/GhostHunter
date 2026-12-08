@@ -1,0 +1,6 @@
+# Security notes
+Implemented: Argon2id passwords; JWT (HS256, expiry); RBAC dependency per route; login rate-limit + account lockout (5 failures/15 min); per-server hashed API keys (SHA-256 of 256-bit keys, shown once, rotatable);
+ingest rate limit + batch/size limits + backpressure; Pydantic validation; parameterised SQL with escaped LIKE; log-injection neutralisation; secret/PII redaction (passwords, tokens, JWTs, private keys, e-mails, card-like numbers) in logs and stack traces;
+Fernet/MultiFernet field encryption (incident notes) with key rotation; encrypted exports; CSV formula-injection guard; upload type/size checks; model files only loaded from `models_dir` (joblib is pickle-based — keep that directory write-protected);
+security headers + CSP; CORS off by default; docs disabled in production; secrets only from env (production refuses to start without them); audit log (logins, exports, decrypt/encrypt, key rotation, status changes); WebSocket auth via first message; collectors refuse plain HTTP to remote hosts and never disable TLS verification.
+Not done / your responsibility: TLS certificates & proxy hardening, network firewalling of `/metrics`, secret storage/rotation policy, external pen-test, JWT revocation list, MFA, per-tenant isolation, backup testing.

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ghost Event Informer · Admin</title>
+<style>body{background:#05080f;color:#dce6f7;font:14px system-ui;margin:20px}input,select,button{background:#0a1222;color:#dce6f7;border:1px solid #1b2a45;border-radius:6px;padding:6px 10px}button{cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border-bottom:1px solid #14213a;padding:5px;text-align:left;font:12px ui-monospace,monospace;max-width:420px;overflow:hidden;text-overflow:ellipsis}h1{letter-spacing:.2em;font-size:18px}.bad{color:#f43f5e}.ok{color:#34d399}pre{white-space:pre-wrap}</style></head>
+<body><h1>GHOST EVENT INFORMER</h1><p>Independent evidence service. Token is kept in memory only.</p>
+<input id="tok" type="password" placeholder="admin token" size="40"> <button id="go">Load</button> <button id="ver">Verify chain</button> <button id="cp">Checkpoint now</button>
+<div id="st"></div><h3>Containment</h3><select id="act"></select> <input id="tgt" placeholder="target (optional)"> <input id="why" placeholder="reason"> <input id="apr" placeholder="approved_by (restore only)"> <button id="run">Execute</button><pre id="res"></pre>
+<h3>Events</h3><div id="ev"></div><h3>Alerts &amp; delivery</h3><div id="al"></div><script src="/admin.js"></script></body></html>

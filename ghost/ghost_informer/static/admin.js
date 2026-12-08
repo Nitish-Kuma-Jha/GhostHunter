@@ -1,0 +1,12 @@
+const $ = s => document.querySelector(s); let TOK = '';
+const api = async (p, o = {}) => { const r = await fetch(p, { ...o, headers: { Authorization: 'Bearer ' + TOK, 'Content-Type': 'application/json' } }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.detail || r.status); return j; };
+const tbl = (rows, cols) => { const t = document.createElement('table'); t.innerHTML = '<tr>' + cols.map(c => '<th></th>').join('') + '</tr>'; [...t.querySelectorAll('th')].forEach((h, i) => h.textContent = cols[i]);
+  rows.forEach(r => { const tr = t.insertRow(); cols.forEach(c => { tr.insertCell().textContent = typeof r[c] === 'object' ? JSON.stringify(r[c]) : (r[c] ?? ''); }); }); return t; };
+const show = (el, node) => { el.replaceChildren(node); };
+['freeze_writes', 'unfreeze_writes', 'revoke_sessions', 'isolate_collector', 'restore_collector', 'isolate_ingest', 'restore_ingest'].forEach(a => $('#act').add(new Option(a, a)));
+async function load() { try { TOK = $('#tok').value || TOK; const s = await api('/v1/status'); const d = document.createElement('div'); d.textContent = `head #${s.head_seq} · sources: ` + s.sources.map(x => `${x.name}=${x.state}`).join(', ') + ` · new alerts ${s.alerts_new} · failed deliveries ${s.deliveries_failed} · last verify ${s.last_verify ? (s.last_verify.ok ? 'OK' : 'FAILED') : 'n/a'}`; show($('#st'), d);
+  show($('#ev'), tbl(await api('/v1/events?limit=60'), ['seq', 'recv_ts', 'severity', 'etype', 'source', 'resource', 'verification', 'payload']));
+  const a = await api('/v1/alerts'); show($('#al'), tbl(a.alerts.slice(0, 30), ['ts', 'severity', 'title', 'status'])); $('#al').append(tbl(a.deliveries.slice(0, 30), ['alert_id', 'channel', 'status', 'attempts', 'last_error'])); } catch (e) { $('#st').textContent = 'Error: ' + e.message; } }
+$('#go').onclick = load; $('#ver').onclick = async () => { try { $('#res').textContent = JSON.stringify(await api('/v1/verify'), null, 1); } catch (e) { $('#res').textContent = e.message; } };
+$('#cp').onclick = async () => { try { $('#res').textContent = JSON.stringify(await api('/v1/checkpoint', { method: 'POST' }), null, 1); } catch (e) { $('#res').textContent = e.message; } };
+$('#run').onclick = async () => { try { $('#res').textContent = JSON.stringify(await api('/v1/containment', { method: 'POST', body: JSON.stringify({ action: $('#act').value, target: $('#tgt').value, reason: $('#why').value || 'manual', approved_by: $('#apr').value || null }) }), null, 1); load(); } catch (e) { $('#res').textContent = e.message; } };

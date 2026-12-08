@@ -1,0 +1,14 @@
+[Unit]
+Description=Ghost Event Informer
+After=network-online.target
+[Service]
+EnvironmentFile=/etc/ghost/ghost.env
+WorkingDirectory=/opt/ghost
+ExecStart=/opt/ghost/.venv/bin/uvicorn ghost_informer.server:app --host 127.0.0.1 --port 9000 --workers 1
+Restart=always
+User=ghost
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ghost
+[Install]
+WantedBy=multi-user.target

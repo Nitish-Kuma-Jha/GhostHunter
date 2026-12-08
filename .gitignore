@@ -1,0 +1,11 @@
+.env
+.env.example
+
+__pycache__/
+*.pyc
+*.db
+models/*.joblib
+ghost/.env.ghost.example
+deployment/certs/
+.venv/
+node_modules/

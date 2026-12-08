@@ -1,0 +1,20 @@
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP"]
+ignore = ["B008", "S101", "S311", "E501"]
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*" = ["S", "E402", "F401", "E731", "I001", "B017"]
+"backend/app/ml/legacy_engine.py" = ["B905"]
+"scripts/*" = ["S", "E402"]
+"ghost/tests/*" = ["S", "E402", "F401", "I001"]
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = false
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+
+[[tool.mypy.overrides]]
+module = ["app.agents.*", "app.api.routes_agents"]
+disable_error_code = ["union-attr", "arg-type", "return-value", "assignment", "index", "operator", "attr-defined"]

@@ -1,0 +1,5 @@
+timestamp,level,service,message
+2026-11-30T03:39:08.534862+00:00,INFO,billing,invoice batch started
+2026-11-30T03:54:08.534862+00:00,WARNING,billing,retry payment gateway
+2026-11-30T04:09:08.534862+00:00,ERROR,billing,payment gateway timeout
+2026-11-30T04:24:08.534862+00:00,INFO,billing,batch finished

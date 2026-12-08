@@ -1,0 +1,12 @@
+[Unit]
+Description=GhostHunter log collector
+After=network-online.target
+[Service]
+EnvironmentFile=/etc/ghosthunter/collector.env
+ExecStart=/usr/bin/python3 /opt/ghosthunter/collector.py --source linux_auth=/var/log/auth.log --source nginx_access=/var/log/nginx/access.log
+Restart=always
+User=sentinelx
+NoNewPrivileges=true
+ProtectSystem=strict
+[Install]
+WantedBy=multi-user.target

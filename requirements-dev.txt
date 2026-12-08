@@ -1,0 +1,6 @@
+pytest
+ruff
+mypy
+bandit
+pip-audit
+httpx

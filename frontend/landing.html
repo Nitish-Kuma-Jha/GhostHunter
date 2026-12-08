@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostHunter — Real-time threat detection, database integrity &amp; independent security evidence</title>
+<meta name="description" content="GhostHunter monitors servers, backend and database activity with machine learning, three specialised security agents and an independent, tamper-evident event service (Ghost Event Informer).">
+<meta name="theme-color" content="#05080f">
+<meta property="og:title" content="GhostHunter — Security Operations Platform">
+<meta property="og:description" content="Real-time log monitoring, ML threat detection, database integrity agents and independent tamper-evident evidence.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 5v9c0 7-5 12-12 14C9 28 4 23 4 16V7z' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" role="banner">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="GhostHunter home">GHOST<b>HUNTER</b></a>
+    <nav aria-label="Primary"><a href="#features">Features</a><a href="#agents">Agents</a><a href="#ghost">Ghost Informer</a><a href="#how">How it works</a></nav>
+    <div class="cta"><a class="btn ghost" href="/app" data-auth="login">Log in</a><a class="btn primary" href="/app" data-auth="start">Get started</a></div>
+  </div>
+</header>
+<main id="main">
+<section class="hero wrap">
+  <p class="eyebrow">Security operations platform</p>
+  <h1>See threats, protect your data, and keep evidence that attackers can’t rewrite.</h1>
+  <p class="lead">GhostHunter connects to your servers, backend and database, detects attacks in real time with rules and machine learning, and mirrors critical events to an <strong>independent</strong> evidence service built to survive a compromised application.</p>
+  <div class="cta"><a class="btn primary lg" href="/app" data-auth="start">Open the dashboard</a><a class="btn ghost lg" href="#how">How it works</a></div>
+  <ul class="stats" aria-label="Highlights"><li><b>3</b><span>specialised agents</span></li><li><b>2</b><span>log intelligence modules</span></li><li><b>1</b><span>independent evidence service</span></li><li><b>SHA-256</b><span>hash-chained audit trail</span></li></ul>
+</section>
+
+<section id="features" class="wrap sec">
+  <h2>Everything a security team needs in one place</h2>
+  <div class="grid">
+    <article class="card"><h3>Live log monitoring</h3><p>Authenticated collectors stream Linux, Nginx/Apache, application, Windows (JSON) and CSV logs with severity classification, search and filtering.</p></article>
+    <article class="card"><h3>Hybrid threat detection</h3><p>Rules for brute force, scans, traffic spikes and exfiltration, plus an Isolation Forest anomaly model, correlation and explainable risk scores.</p></article>
+    <article class="card"><h3>3D network view</h3><p>Your real servers and suspicious sources rendered as an interactive topology. Click a node or connection to drill into the evidence.</p></article>
+    <article class="card"><h3>Database intelligence</h3><p>Verified baseline, change tracking, schema and privilege drift detection and reconciliation every 30 minutes — persistent across restarts.</p></article>
+    <article class="card"><h3>Unified log correlation</h3><p>Follow one request from browser to API to database with request and trace IDs, then investigate across the whole application.</p></article>
+    <article class="card"><h3>Incident management</h3><p>Alerts, incidents, encrypted investigation notes, false-positive review and a complete audit trail of every action.</p></article>
+  </div>
+</section>
+
+<section id="agents" class="wrap sec alt">
+  <h2>Three agents with separate identities and least privilege</h2>
+  <div class="grid three">
+    <article class="card"><span class="tag">Agent 1</span><h3>Database Intelligence</h3><p>Inventories engine, tables, columns, indexes and constraints; tracks inserts, updates and deletes; flags bulk deletions, privilege changes and out-of-band modifications.</p></article>
+    <article class="card"><span class="tag">Agent 2</span><h3>Backend Security</h3><p>Audits services, jobs and delayed tasks. Scheduled tasks are signed, allow-listed and kept as permanent execution evidence — forged tasks never run.</p></article>
+    <article class="card"><span class="tag">Agent 3</span><h3>Unified Intelligence</h3><p>Correlates frontend, backend and database events, supervises the other agents and the evidence pipeline, and builds the security timeline.</p></article>
+  </div>
+  <p class="note">Agents report and detect. Critical enforcement is deterministic and never delegated to an AI model.</p>
+</section>
+
+<section id="ghost" class="wrap sec">
+  <h2>Ghost Event Informer — evidence outside the blast radius</h2>
+  <div class="split">
+    <div><p>A separately deployed service with its own credentials, database and alert channel. Events arrive over signed requests and are stored in an append-only, hash-chained ledger with signed checkpoints.</p>
+      <ul class="ticks"><li>Tamper-evident history — edits and deletions are detected</li><li>Sequence-gap and silent-source detection: missing telemetry is never treated as “healthy”</li><li>Independent alerts with retry and escalation</li><li>Approval-gated containment: freeze writes, revoke sessions, isolate collectors</li></ul></div>
+    <figure class="diagram" aria-label="Architecture overview"><pre aria-hidden="true">Browser ─▶ GhostHunter app ─▶ Database
+              │  agents ×3
+              ▼ signed events
+     ┌─────────────────────┐
+     │ Ghost Event Informer │  separate runtime
+     │ ledger · alerts · ctl│  own credentials
+     └─────────────────────┘
+              │ independent alerts
+              ▼
+         Administrators</pre></figure>
+  </div>
+</section>
+
+<section id="how" class="wrap sec alt">
+  <h2>How it works</h2>
+  <ol class="steps"><li><b>Connect</b><span>Register a server, install the lightweight collector, or send logs through the secure API.</span></li><li><b>Detect</b><span>Rules and ML score every event; agents watch the backend and database.</span></li><li><b>Investigate</b><span>Correlate across layers, review evidence, open incidents.</span></li><li><b>Respond</b><span>Alert administrators independently and contain verified incidents with audited, approved actions.</span></li></ol>
+</section>
+
+<section class="wrap sec">
+  <h2>Built to be honest</h2>
+  <p class="lead sm">Every number on the dashboard comes from monitored data. When telemetry is missing the dashboard says <em>unavailable</em> or <em>degraded</em> — never healthy — and anomalies are shown with confidence, not as confirmed attacks.</p>
+</section>
+
+<section class="wrap final"><h2>Ready to see what your systems are really doing?</h2><a class="btn primary lg" href="/app" data-auth="start">Get started</a></section>
+</main>
+<footer class="wrap foot"><span>© GhostHunter</span><span>Security operations platform</span></footer>
+<script src="/static/landing.js"></script>
+</body>
+</html>
